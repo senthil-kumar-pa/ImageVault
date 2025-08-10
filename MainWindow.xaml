@@ -1,0 +1,54 @@
+﻿<Window x:Class="ImageVault.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Image Vault" Height="720" Width="1100" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: Controls + list -->
+        <DockPanel Grid.Column="0" Margin="8">
+            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                <Button Click="BtnSelectImages_Click" Margin="0,4">Select / Encrypt Images...</Button>
+                <Button Click="BtnLoadVault_Click" Margin="0,4">Load Vault Folder...</Button>
+                <Button Click="BtnSlideshow_Click" Margin="0,4">Start Slideshow</Button>
+                <TextBox x:Name="TxtSearchTags" Margin="0,10,0,4"/>
+                <Button Click="BtnSearch_Click" Margin="0,4">Search</Button>
+            </StackPanel>
+
+            <ListBox x:Name="ListImages" DockPanel.Dock="Bottom" SelectionChanged="ListImages_SelectionChanged" DisplayMemberPath="DisplayName"/>
+        </DockPanel>
+
+        <!-- Right: Image viewer + edit -->
+        <Grid Grid.Column="1" Margin="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="150"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="#FFEEEEEE" CornerRadius="6" Padding="8">
+                <Viewbox Stretch="Uniform">
+                    <Image x:Name="ImgViewer"/>
+                </Viewbox>
+            </Border>
+
+            <StackPanel Grid.Row="1" Orientation="Vertical" Margin="0,8,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Button Margin="4" Click="BtnRotate_Click">Rotate 90°</Button>
+                    <Button Margin="4" Click="BtnFlip_Click">Flip Horz</Button>
+                    <Button Margin="4" Click="BtnBrightness_Click">Brightness +10</Button>
+                    <Button Margin="4" Click="BtnSaveEdits_Click">Save Edits</Button>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <TextBox x:Name="TxtTag" Width="200" />
+                    <Button Click="BtnAddTag_Click" Margin="8,0">Add Tag</Button>
+                </StackPanel>
+
+                <TextBlock x:Name="TxtTags" Margin="4,8" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
